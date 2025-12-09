@@ -44,7 +44,7 @@ namespace VideoLabServer.Services
             // Copying (c:v copy) is faster but can reduce compatibility; using libx264/aac for universal playback.
             var args = string.Join(" ", new[]
             {
-                $"-i \"{config.RtspUrl}\"",
+                $"-i \"{config.Guid}\"",
                 "-rtsp_transport tcp",                    // RTSP over TCP is more reliable on lossy networks
                 "-fflags +genpts",                        // ensure PTS generation
                 "-c:v libx264 -preset veryfast -c:a aac",

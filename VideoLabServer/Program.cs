@@ -58,6 +58,8 @@ app.MapGet("/status", (StreamManager mgr) =>
 app.MapPost("/start/{name}", (HttpContext ctx, string name, StreamManager mgr, List<StreamConfig> configs) =>
 {
     if (!RequireKey(ctx)) return Results.Unauthorized();
+    
+
 
     var config = configs.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
     if (config is null)
@@ -70,14 +72,17 @@ app.MapPost("/start/{name}", (HttpContext ctx, string name, StreamManager mgr, L
 app.MapPost("/start", async (HttpContext ctx, StreamManager mgr) =>
 {
     if (!RequireKey(ctx)) return Results.Unauthorized();
-    var req = await ctx.Request.ReadFromJsonAsync<StartRequest>();
-    if (req is null || string.IsNullOrWhiteSpace(req.Name) || string.IsNullOrWhiteSpace(req.RtspUrl))
-        return Results.BadRequest(new { error = "Provide Name and RtspUrl." });
 
-    var outputDir = mgr.ResolveOutputDir(req.OutputDir, req.Name);
-    var cfg = new StreamConfig { Name = req.Name, RtspUrl = req.RtspUrl, OutputDir = outputDir };
-    mgr.StartStream(cfg);
-    return Results.Ok(new { started = req.Name, output = outputDir });
+
+    var req = await ctx.Request.ReadFromJsonAsync<StreamConfig>();
+    //if (req is null || string.IsNullOrWhiteSpace(req.Name) || string.IsNullOrWhiteSpace(req.RtspUrl))
+        //return Results.BadRequest(new { error = "Provide Name and RtspUrl." });
+
+    //var outputDir = mgr.ResolveOutputDir(req.OutputDir, req.Name);
+    //var cfg = new StreamConfig { Name = req.Name, RtspUrl = req.RtspUrl, OutputDir = outputDir };
+    //mgr.StartStream(cfg);
+    //return Results.Ok(new { started = req.Name, output = outputDir });
+    return Results.Ok(req); 
 });
 
 app.MapPost("/stop/{name}", (HttpContext ctx, string name, StreamManager mgr) =>
